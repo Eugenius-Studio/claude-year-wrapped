@@ -46,5 +46,6 @@ Good to know
   (forest and copper, serif). Ask Claude to make a theme from your own colors.
 - For cards over your own video, give Claude the clip.
 
-This copy is for you. Please do not share or resell it.
+Free to use. If it gave you something to post, you can sponsor the work at
+https://github.com/sponsors/AidaIssayeva
 Fonts: Montserrat and Playfair Display, SIL Open Font License (texts included).

@@ -13,5 +13,8 @@
     "stories",
     "local-first"
   ],
-  "repository": "https://github.com/Eugenius-Studio/claude-year-wrapped"
+  "repository": "https://github.com/Eugenius-Studio/claude-year-wrapped",
+  "displayName": "Year Wrapped",
+  "homepage": "https://github.com/Eugenius-Studio/claude-year-wrapped",
+  "license": "MIT"
 }

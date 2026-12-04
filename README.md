@@ -26,3 +26,7 @@ I left my job this year and I don't have an income right now. If Year Wrapped ma
 ## Fonts
 
 Montserrat (the default look) and Playfair Display (the two serif themes), under the SIL Open Font License. The license texts are in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
