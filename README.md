@@ -4,17 +4,17 @@ Your year with Claude as an Instagram carousel (1080x1350 slides) and vertical s
 
 ## What you get
 
-Story videos, 1080x1920, with numbers that count up and pattern bands that move. You can open on your own photo. This is the start of mine ([full video, 81 seconds](docs/example/wrapped-stories.mp4)):
+Story videos, 1080x1920, with numbers that count up and pattern bands that move. You can open on your own photo. This is the start of mine. [Watch the whole reel on Instagram](https://www.instagram.com/reel/Dgg8jkihaN4/), or [download the video](https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/wrapped-stories.mp4).
 
-<img src="docs/example/wrapped-stories.gif" width="300" alt="The first 20 seconds of the story video: a photo intro, then animated stat slides">
+<a href="https://www.instagram.com/reel/Dgg8jkihaN4/"><img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/wrapped-stories.gif" width="300" alt="The first 20 seconds of the story video: a photo intro, then animated stat slides"></a>
 
 A carousel for the feed, 1080x1350, from the same slides:
 
-<img src="docs/example/slide-01.jpg" width="190" alt="Slide 1"> <img src="docs/example/slide-02.jpg" width="190" alt="Slide 2"> <img src="docs/example/slide-03.jpg" width="190" alt="Slide 3"> <img src="docs/example/slide-04.jpg" width="190" alt="Slide 4">
+<img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-01.jpg" width="190" alt="Slide 1"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-02.jpg" width="190" alt="Slide 2"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-03.jpg" width="190" alt="Slide 3"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-04.jpg" width="190" alt="Slide 4">
 
-<img src="docs/example/slide-05.jpg" width="190" alt="Slide 5"> <img src="docs/example/slide-06.jpg" width="190" alt="Slide 6"> <img src="docs/example/slide-07.jpg" width="190" alt="Slide 7"> <img src="docs/example/slide-08.jpg" width="190" alt="Slide 8">
+<img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-05.jpg" width="190" alt="Slide 5"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-06.jpg" width="190" alt="Slide 6"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-07.jpg" width="190" alt="Slide 7"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-08.jpg" width="190" alt="Slide 8">
 
-<img src="docs/example/slide-09.jpg" width="190" alt="Slide 9"> <img src="docs/example/slide-10.jpg" width="190" alt="Slide 10"> <img src="docs/example/slide-11.jpg" width="190" alt="Slide 11"> <img src="docs/example/slide-12.jpg" width="190" alt="Slide 12"> <img src="docs/example/slide-13.jpg" width="190" alt="Slide 13">
+<img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-09.jpg" width="190" alt="Slide 9"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-10.jpg" width="190" alt="Slide 10"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-11.jpg" width="190" alt="Slide 11"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-12.jpg" width="190" alt="Slide 12"> <img src="https://raw.githubusercontent.com/Eugenius-Studio/claude-year-wrapped/main/docs/example/slide-13.jpg" width="190" alt="Slide 13">
 
 These are my real 2026 numbers. Yours come from your own machine.
 
