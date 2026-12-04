@@ -100,33 +100,15 @@ Numbered rows with a title and a quieter second line, up to six. Made for "what 
 
 ## Themes
 
-A theme is a JSON file in `themes/`:
-
-```json
-{
-  "name": "mine",
-  "surfaces": [
-    {"bg": "#1B1A19", "panel": "#282523", "text": "#F4EFE6", "accent": "#E07A4D", "muted": "#9C958A"}
-  ],
-  "fonts": {
-    "display": [{"file": "assets/fonts/PlayfairDisplay-Variable.ttf", "weight": 800}],
-    "display_italic": [{"file": "assets/fonts/PlayfairDisplay-Italic-Variable.ttf", "weight": 800}],
-    "body": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 500}],
-    "body_bold": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 700}]
-  },
-  "italic_on": "edges",
-  "safe": {"top": 250, "bottom": 460, "left": 60, "right": 150},
-  "handle": "@yourhandle"
-}
-```
+A theme is a JSON file in `themes/`. Copy `themes/bold.json` or `themes/ember.json` and change the values. It has these parts:
 
 - `surfaces`: one to four color sets. Slides rotate through them so the deck has rhythm. `bg` is the slide background, `panel` the card color when laid over footage, `muted` is for small labels. Check that `text`, `accent` and `muted` are all readable on `bg`.
 - `graphics`: `"bands"` adds loud pattern strips (stripes, checks, waves, zigzags, discs) along the bottom of each carousel slide and the top and bottom of each story, where they scroll slowly. `"none"`, the default, leaves slides flat. Each surface can name two `shapes` colors for its bands: `"shapes": ["#FF4FA3", "#5B3DF5"]`. Bands are not drawn over footage.
 - `rotation`: the order surfaces are used in, by index, for example `[0, 1, 2, 3, 2, 0, 3, 1]`. Leave it out for a calm dark, light, dark, accent rhythm.
-- `fonts`: each role is a list tried in order, so a system font can come first with a bundled one as fallback. Paths are relative to the skill folder or absolute. `weight` applies to variable fonts; `index` picks a face inside a `.ttc`.
+- `fonts`: four roles, `display` (big numbers and titles), `display_italic`, `body` and `body_bold`. Each role is a list of fonts tried in order, so a font installed on the person's computer can come first with a bundled one as the fallback. A font is given by its location, relative to the skill folder or absolute. Variable fonts can also take a `weight`, and font collections an `index` for the face inside.
 - `italic_on`: `"edges"` sets the display font in italic on the first, middle and last slide only; `"all"` or `"none"` are the other choices.
 - `safe`: pixels of a 1080x1920 story covered by the app's own buttons. Content stays inside.
 
-Three themes ship: `bold` (the default; Montserrat Black, bands), `ember` and `cupsofcode` (both Playfair Display for headings, flat).
+Two themes ship: `bold` (the default, with pattern bands) and `ember` (warm dark, flat).
 
-The bundled fonts (Montserrat, Playfair Display) are under the SIL Open Font License.
+The bundled font is Montserrat, in three weights, under the SIL Open Font License.

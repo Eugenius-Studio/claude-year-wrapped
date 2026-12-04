@@ -1,17 +1,56 @@
 {
   "name": "ember",
-  "_about": "Default theme. Warm dark, cream and clay. Three surfaces rotate across slides so the deck has rhythm.",
+  "_about": "Warm dark, cream and clay, with flat slides and no pattern bands. A quieter alternative to bold.",
   "surfaces": [
-    {"bg": "#1B1A19", "panel": "#282523", "text": "#F4EFE6", "accent": "#E07A4D", "muted": "#9C958A"},
-    {"bg": "#F4EFE6", "panel": "#E8E0D2", "text": "#1B1A19", "accent": "#C25A2E", "muted": "#7A7368"},
-    {"bg": "#E07A4D", "panel": "#C96A40", "text": "#1B1A19", "accent": "#FFF6EA", "muted": "#5A2A14"}
+    {
+      "bg": "#1B1A19",
+      "panel": "#282523",
+      "text": "#F4EFE6",
+      "accent": "#E07A4D",
+      "muted": "#9C958A"
+    },
+    {
+      "bg": "#F4EFE6",
+      "panel": "#E8E0D2",
+      "text": "#1B1A19",
+      "accent": "#C25A2E",
+      "muted": "#7A7368"
+    },
+    {
+      "bg": "#E07A4D",
+      "panel": "#C96A40",
+      "text": "#1B1A19",
+      "accent": "#FFF6EA",
+      "muted": "#5A2A14"
+    }
   ],
   "fonts": {
-    "display": [{"file": "assets/fonts/PlayfairDisplay-Variable.ttf", "weight": 800}],
-    "display_italic": [{"file": "assets/fonts/PlayfairDisplay-Italic-Variable.ttf", "weight": 800}],
-    "body": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 500}],
-    "body_bold": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 700}]
+    "display": [
+      {
+        "file": "assets/fonts/Montserrat-Black.ttf"
+      }
+    ],
+    "display_italic": [
+      {
+        "file": "assets/fonts/Montserrat-Black.ttf"
+      }
+    ],
+    "body": [
+      {
+        "file": "assets/fonts/Montserrat-SemiBold.ttf"
+      }
+    ],
+    "body_bold": [
+      {
+        "file": "assets/fonts/Montserrat-ExtraBold.ttf"
+      }
+    ]
   },
-  "italic_on": "edges",
-  "safe": {"top": 250, "bottom": 460, "left": 60, "right": 150}
+  "italic_on": "none",
+  "safe": {
+    "top": 250,
+    "bottom": 460,
+    "left": 60,
+    "right": 150
+  }
 }

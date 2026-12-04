@@ -128,7 +128,7 @@ def render_intro(args, deck, theme):
 
 def stories(args):
     if not shutil.which("ffmpeg"):
-        raise SystemExit("ffmpeg is not installed. Install it (brew install ffmpeg) and rerun.")
+        raise SystemExit("ffmpeg is not installed. See ffmpeg.org/download.html, then rerun.")
     deck, theme = load(args)
     card = bool(args.footage)
     clip_len = 0.0

@@ -7,8 +7,9 @@ sends nothing anywhere.
 
 You need:
   - Claude Code (terminal, or the Code tab in the Claude desktop app)
-  - Python 3.9 or newer, with Pillow:   python3 -m pip install pillow
-  - ffmpeg, for the videos only:        brew install ffmpeg   (Mac)
+  - Python 3.9 or newer, with the Pillow imaging library
+    (how to install: pillow.readthedocs.io)
+  - ffmpeg, for the videos only (ffmpeg.org/download.html)
 
 1. Unzip this somewhere you will keep it, for example ~/year-wrapped.
 
@@ -41,11 +42,11 @@ Good to know
   You still run it in the Code tab of the Claude desktop app (or Claude Code),
   because it works on files on your computer.
 - If you use both, give Claude the export too and your chats are counted in.
-- Three looks ship with it: "bold" (the default: loud color blocks, heavy type
-  and moving pattern bands), "ember" (warm dark, serif) and "cupsofcode"
-  (forest and copper, serif). Ask Claude to make a theme from your own colors.
+- Two looks ship with it: "bold" (the default: loud color blocks, heavy type
+  and moving pattern bands) and "ember" (warm dark, flat). Ask Claude to make
+  a theme from your own colors.
 - For cards over your own video, give Claude the clip.
 
 Free to use. If it gave you something to post, you can sponsor the work at
 https://github.com/sponsors/AidaIssayeva
-Fonts: Montserrat and Playfair Display, SIL Open Font License (texts included).
+Font: Montserrat, SIL Open Font License (text included).

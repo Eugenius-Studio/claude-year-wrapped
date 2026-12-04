@@ -7,7 +7,7 @@ description: Make a "Claude Wrapped" year-end recap from the person's own Claude
 
 Turn a year of someone's Claude usage into something they would post: a carousel for the Instagram feed and short vertical videos for stories. The numbers come from files already on their machine. The work is in choosing which numbers are worth a slide, saying exactly what each one counts, and keeping private things off the slides.
 
-Scripts are in `scripts/` next to this file. They need Python 3.9+ with Pillow (`pip install pillow`), and `ffmpeg` for the videos. Nothing makes a network call.
+Scripts are in `scripts/` next to this file. They need Python 3.9+ with the Pillow imaging library, and ffmpeg for the videos. Nothing makes a network call.
 
 ## The flow
 
@@ -53,7 +53,7 @@ The sources reach back different distances, so "tool calls this year" may really
 
 Ask these together, in plain words, once. Skip any the conversation already answered.
 
-- **Handle and look.** Their handle for the footer, and which theme. `bold` is the default: loud color blocks, heavy sans type and moving pattern bands, the look people expect from a year-end recap. `ember` (warm dark, serif) and `cupsofcode` (forest and copper, serif) are quieter. If they have brand colors and fonts, copy a theme in `themes/` to a new file and change the values; see `references/deck-format.md`.
+- **Handle and look.** Their handle for the footer, and which theme. `bold` is the default: loud color blocks, heavy sans type and moving pattern bands, the look people expect from a year-end recap. `ember` (warm dark, flat slides) is quieter. Any other file in `themes/` can be used by name. If they have brand colors and fonts, copy a theme in `themes/` to a new file and change the values; see `references/deck-format.md`.
 - **What they built.** Show the project list from `stats.json` (`claude_code.projects`, with prompts and commits) and ask which ones can be named, what each should be called in public, and what to leave out. Folder names are often code names, client names or employer repos. Do not put a project on a slide that they have not approved.
 - **Anything off limits.** Money, health, family, job search, clients, employer. Phrases and chat titles in `stats.json` can touch all of these.
 - **Footage.** Whether they want plain animated cards (no recording needed) or cards over a clip of their own.
@@ -150,5 +150,5 @@ Then tell the person where the files are, which numbers cover only part of the y
 
 - **No `~/.claude` data for the year**: say so, and offer the claude.ai export route.
 - **A new user with a few weeks of data**: make a shorter deck and call it what it is ("my first six weeks with Claude").
-- **Pillow missing**: `pip install pillow`. **ffmpeg missing**: the carousel still works; tell them how to install ffmpeg for the videos (`brew install ffmpeg` on a Mac).
+- **Pillow missing**: point the person to Pillow's own installation page (pillow.readthedocs.io) and let them install it. **ffmpeg missing**: the carousel still works; for the videos point them to ffmpeg.org's download page or their system's package manager.
 - **Another year**: `--year 2025` works for whatever the files still hold.

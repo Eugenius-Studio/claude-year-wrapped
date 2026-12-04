@@ -29,7 +29,7 @@ In Claude Code (the terminal, or the Code tab of the Claude desktop app):
 
 Restart Claude Code, then say: `make my Claude wrapped for 2026`
 
-You need Python 3.9 or newer with Pillow (`python3 -m pip install pillow`), and ffmpeg for the videos (`brew install ffmpeg` on a Mac).
+You need Python 3.9 or newer with the [Pillow](https://pillow.readthedocs.io/en/stable/installation/basic-installation.html) imaging library, and [ffmpeg](https://ffmpeg.org/download.html) for the videos.
 
 More in [INSTALL.txt](INSTALL.txt): what the numbers cover, how to use it if you only chat with Claude in the app, themes, and cards over your own video.
 
@@ -39,9 +39,9 @@ I left my job this year and I don't have an income right now. If Year Wrapped ma
 
 <a href="https://github.com/sponsors/AidaIssayeva"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor AidaIssayeva on GitHub" height="32"></a>
 
-## Fonts
+## Font
 
-Montserrat (the default look) and Playfair Display (the two serif themes), under the SIL Open Font License. The license texts are in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.
+Montserrat, under the SIL Open Font License. The license text is in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.
 
 ## License
 

@@ -2,19 +2,89 @@
   "name": "bold",
   "_about": "Default theme. Loud colour blocks, heavy sans type and moving pattern bands, in the spirit of year-end music recaps. Four surfaces rotate so every slide changes colour.",
   "graphics": "bands",
-  "rotation": [0, 1, 2, 3, 2, 0, 3, 1],
+  "rotation": [
+    0,
+    1,
+    2,
+    3,
+    2,
+    0,
+    3,
+    1
+  ],
   "surfaces": [
-    {"bg": "#141414", "panel": "#242424", "text": "#FFFFFF", "accent": "#C8FF3E", "muted": "#A6A6A6", "shapes": ["#FF4FA3", "#5B3DF5"]},
-    {"bg": "#FF4FA3", "panel": "#E63C8E", "text": "#141414", "accent": "#2A17A8", "muted": "#6B0F3F", "shapes": ["#C8FF3E", "#141414"]},
-    {"bg": "#5B3DF5", "panel": "#4A2FDB", "text": "#FFFFFF", "accent": "#C8FF3E", "muted": "#D6CCFF", "shapes": ["#FFD23D", "#FF4FA3"]},
-    {"bg": "#C8FF3E", "panel": "#B4EC2C", "text": "#141414", "accent": "#5B3DF5", "muted": "#47600F", "shapes": ["#141414", "#FF4FA3"]}
+    {
+      "bg": "#141414",
+      "panel": "#242424",
+      "text": "#FFFFFF",
+      "accent": "#C8FF3E",
+      "muted": "#A6A6A6",
+      "shapes": [
+        "#FF4FA3",
+        "#5B3DF5"
+      ]
+    },
+    {
+      "bg": "#FF4FA3",
+      "panel": "#E63C8E",
+      "text": "#141414",
+      "accent": "#2A17A8",
+      "muted": "#6B0F3F",
+      "shapes": [
+        "#C8FF3E",
+        "#141414"
+      ]
+    },
+    {
+      "bg": "#5B3DF5",
+      "panel": "#4A2FDB",
+      "text": "#FFFFFF",
+      "accent": "#C8FF3E",
+      "muted": "#D6CCFF",
+      "shapes": [
+        "#FFD23D",
+        "#FF4FA3"
+      ]
+    },
+    {
+      "bg": "#C8FF3E",
+      "panel": "#B4EC2C",
+      "text": "#141414",
+      "accent": "#5B3DF5",
+      "muted": "#47600F",
+      "shapes": [
+        "#141414",
+        "#FF4FA3"
+      ]
+    }
   ],
   "fonts": {
-    "display": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 900}],
-    "display_italic": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 900}],
-    "body": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 600}],
-    "body_bold": [{"file": "assets/fonts/Montserrat-VariableFont_wght.ttf", "weight": 800}]
+    "display": [
+      {
+        "file": "assets/fonts/Montserrat-Black.ttf"
+      }
+    ],
+    "display_italic": [
+      {
+        "file": "assets/fonts/Montserrat-Black.ttf"
+      }
+    ],
+    "body": [
+      {
+        "file": "assets/fonts/Montserrat-SemiBold.ttf"
+      }
+    ],
+    "body_bold": [
+      {
+        "file": "assets/fonts/Montserrat-ExtraBold.ttf"
+      }
+    ]
   },
   "italic_on": "none",
-  "safe": {"top": 250, "bottom": 460, "left": 60, "right": 150}
+  "safe": {
+    "top": 250,
+    "bottom": 460,
+    "left": 60,
+    "right": 150
+  }
 }
