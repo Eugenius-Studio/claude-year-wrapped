@@ -49,4 +49,5 @@ Good to know
 
 Free to use. If it gave you something to post, you can sponsor the work at
 https://github.com/sponsors/AidaIssayeva
-Font: Montserrat, SIL Open Font License (text included).
+Font: none is included. Install Montserrat (fonts.google.com) for the look in
+the examples; otherwise a heavy font from your system is used.

@@ -58,28 +58,6 @@
       ]
     }
   ],
-  "fonts": {
-    "display": [
-      {
-        "file": "assets/fonts/Montserrat-Black.ttf"
-      }
-    ],
-    "display_italic": [
-      {
-        "file": "assets/fonts/Montserrat-Black.ttf"
-      }
-    ],
-    "body": [
-      {
-        "file": "assets/fonts/Montserrat-SemiBold.ttf"
-      }
-    ],
-    "body_bold": [
-      {
-        "file": "assets/fonts/Montserrat-ExtraBold.ttf"
-      }
-    ]
-  },
   "italic_on": "none",
   "safe": {
     "top": 250,

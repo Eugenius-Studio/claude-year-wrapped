@@ -41,7 +41,7 @@ I left my job this year and I don't have an income right now. If Year Wrapped ma
 
 ## Font
 
-Montserrat, under the SIL Open Font License. The license text is in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.
+No font files are included. The examples above use [Montserrat](https://fonts.google.com/specimen/Montserrat). If you install it (Black, ExtraBold and SemiBold), your slides use it too; otherwise they use a heavy font that comes with your system.
 
 ## License
 

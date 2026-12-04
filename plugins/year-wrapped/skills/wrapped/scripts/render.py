@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render a Claude Wrapped deck.
 
   render.py carousel --deck wrapped.json --out DIR [--theme ember]

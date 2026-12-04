@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Collect a year of Claude usage into one stats.json. Local only, no network.
 
   collect.py --out stats.json [--year 2026] [--export claude-export.zip]

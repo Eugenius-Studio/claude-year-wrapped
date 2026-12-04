@@ -9,6 +9,8 @@ from contextlib import contextmanager
 
 from PIL import Image, ImageDraw, ImageFont
 
+from fonts import DEFAULT_FONTS
+
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _FONT_CACHE = {}
 
@@ -50,11 +52,14 @@ class Theme:
 
     def font(self, role, size):
         size = max(8, int(round(size)))
-        specs = self.raw["fonts"].get(role) or self.raw["fonts"]["body"]
+        fonts = self.raw.get("fonts") or {}
+        specs = fonts.get(role) or DEFAULT_FONTS.get(role) or DEFAULT_FONTS["body"]
         for spec in specs:
-            path = spec["file"]
+            path = os.path.expanduser(spec["file"])
             if not os.path.isabs(path):
                 path = os.path.join(SKILL_DIR, path)
+            if not os.path.isfile(path):
+                continue
             key = (path, size, spec.get("weight"), spec.get("index", 0))
             if key in _FONT_CACHE:
                 return _FONT_CACHE[key]
@@ -69,7 +74,10 @@ class Theme:
                 return f
             except Exception:
                 continue
-        return ImageFont.load_default()
+        try:
+            return ImageFont.load_default(size)   # Pillow's built-in face, last resort
+        except TypeError:
+            return ImageFont.load_default()
 
     def italic_for(self, index, total):
         if self.italic_on == "all":

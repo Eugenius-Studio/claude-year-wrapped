@@ -105,10 +105,10 @@ A theme is a JSON file in `themes/`. Copy `themes/bold.json` or `themes/ember.js
 - `surfaces`: one to four color sets. Slides rotate through them so the deck has rhythm. `bg` is the slide background, `panel` the card color when laid over footage, `muted` is for small labels. Check that `text`, `accent` and `muted` are all readable on `bg`.
 - `graphics`: `"bands"` adds loud pattern strips (stripes, checks, waves, zigzags, discs) along the bottom of each carousel slide and the top and bottom of each story, where they scroll slowly. `"none"`, the default, leaves slides flat. Each surface can name two `shapes` colors for its bands: `"shapes": ["#FF4FA3", "#5B3DF5"]`. Bands are not drawn over footage.
 - `rotation`: the order surfaces are used in, by index, for example `[0, 1, 2, 3, 2, 0, 3, 1]`. Leave it out for a calm dark, light, dark, accent rhythm.
-- `fonts`: four roles, `display` (big numbers and titles), `display_italic`, `body` and `body_bold`. Each role is a list of fonts tried in order, so a font installed on the person's computer can come first with a bundled one as the fallback. A font is given by its location, relative to the skill folder or absolute. Variable fonts can also take a `weight`, and font collections an `index` for the face inside.
+- `fonts`: optional. Leave it out and the skill uses Montserrat if the person has it, otherwise a heavy sans that comes with their system (Avenir Next on a Mac, Arial Black on Windows, DejaVu on Linux). To set your own, give four roles, `display` (big numbers and titles), `display_italic`, `body` and `body_bold`, each as a list of fonts tried in order. A font is given by its location on the computer; variable fonts can also take a `weight`, and font collections an `index` for the face inside.
 - `italic_on`: `"edges"` sets the display font in italic on the first, middle and last slide only; `"all"` or `"none"` are the other choices.
 - `safe`: pixels of a 1080x1920 story covered by the app's own buttons. Content stays inside.
 
 Two themes ship: `bold` (the default, with pattern bands) and `ember` (warm dark, flat).
 
-The bundled font is Montserrat, in three weights, under the SIL Open Font License.
+No font files ship with the skill. The examples in the README use Montserrat (free, from Google Fonts). A person who wants that exact look installs Montserrat on their computer, in the Black, ExtraBold and SemiBold weights, and the skill picks it up.

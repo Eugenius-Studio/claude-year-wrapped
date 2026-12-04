@@ -7,7 +7,7 @@ description: Make a "Claude Wrapped" year-end recap from the person's own Claude
 
 Turn a year of someone's Claude usage into something they would post: a carousel for the Instagram feed and short vertical videos for stories. The numbers come from files already on their machine. The work is in choosing which numbers are worth a slide, saying exactly what each one counts, and keeping private things off the slides.
 
-Scripts are in `scripts/` next to this file. They need Python 3.9+ with the Pillow imaging library, and ffmpeg for the videos. Nothing makes a network call.
+Scripts are in `scripts/` next to this file. They need Python 3.9+ with the Pillow imaging library, and ffmpeg for the videos. Nothing makes a network call. No font files are included: the slides use Montserrat when the person has it installed and a heavy system font otherwise, so the type can look a little different from one computer to the next.
 
 ## The flow
 
