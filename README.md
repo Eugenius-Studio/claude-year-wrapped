@@ -19,9 +19,9 @@ More in [INSTALL.txt](INSTALL.txt): what the numbers cover, how to use it if you
 
 ## Support this
 
-I left my job this year and I don't have an income right now. If Year Wrapped made you smile or gave you something to post, I'd appreciate a coffee. Any amount helps.
+I left my job this year and I don't have an income right now. If Year Wrapped made you smile or gave you something to post, I'd appreciate a sponsorship on GitHub. Any amount helps.
 
-<a href="https://www.buymeacoffee.com/aida.isay"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="48"></a>
+<a href="https://github.com/sponsors/AidaIssayeva"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor AidaIssayeva on GitHub" height="32"></a>
 
 ## Fonts
 
