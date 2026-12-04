@@ -41,9 +41,10 @@ Good to know
   You still run it in the Code tab of the Claude desktop app (or Claude Code),
   because it works on files on your computer.
 - If you use both, give Claude the export too and your chats are counted in.
-- Two looks ship with it: "ember" (warm dark, the default) and "cupsofcode"
-  (forest and copper). Ask Claude to make a theme from your own colors.
+- Three looks ship with it: "bold" (the default: loud color blocks, heavy type
+  and moving pattern bands), "ember" (warm dark, serif) and "cupsofcode"
+  (forest and copper, serif). Ask Claude to make a theme from your own colors.
 - For cards over your own video, give Claude the clip.
 
 This copy is for you. Please do not share or resell it.
-Fonts: Playfair Display and Montserrat, SIL Open Font License (texts included).
+Fonts: Montserrat and Playfair Display, SIL Open Font License (texts included).

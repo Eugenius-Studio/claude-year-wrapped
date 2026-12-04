@@ -7,7 +7,7 @@ One file drives both the carousel and the stories.
   "year": 2026,
   "handle": "@yourhandle",
   "tag": "Claude Wrapped 2026",
-  "theme": "ember",
+  "theme": "bold",
   "slides": [ { "type": "cover", "...": "..." } ]
 }
 ```
@@ -120,9 +120,13 @@ A theme is a JSON file in `themes/`:
 }
 ```
 
-- `surfaces`: one to three color sets. Slides rotate through them so the deck has rhythm. `bg` is the slide background, `panel` the card color when laid over footage, `muted` is for small labels. Check that `text`, `accent` and `muted` are all readable on `bg`.
+- `surfaces`: one to four color sets. Slides rotate through them so the deck has rhythm. `bg` is the slide background, `panel` the card color when laid over footage, `muted` is for small labels. Check that `text`, `accent` and `muted` are all readable on `bg`.
+- `graphics`: `"bands"` adds loud pattern strips (stripes, checks, waves, zigzags, discs) along the bottom of each carousel slide and the top and bottom of each story, where they scroll slowly. `"none"`, the default, leaves slides flat. Each surface can name two `shapes` colors for its bands: `"shapes": ["#FF4FA3", "#5B3DF5"]`. Bands are not drawn over footage.
+- `rotation`: the order surfaces are used in, by index, for example `[0, 1, 2, 3, 2, 0, 3, 1]`. Leave it out for a calm dark, light, dark, accent rhythm.
 - `fonts`: each role is a list tried in order, so a system font can come first with a bundled one as fallback. Paths are relative to the skill folder or absolute. `weight` applies to variable fonts; `index` picks a face inside a `.ttc`.
 - `italic_on`: `"edges"` sets the display font in italic on the first, middle and last slide only; `"all"` or `"none"` are the other choices.
 - `safe`: pixels of a 1080x1920 story covered by the app's own buttons. Content stays inside.
 
-The bundled fonts (Playfair Display, Montserrat) are under the SIL Open Font License.
+Three themes ship: `bold` (the default; Montserrat Black, bands), `ember` and `cupsofcode` (both Playfair Display for headings, flat).
+
+The bundled fonts (Montserrat, Playfair Display) are under the SIL Open Font License.

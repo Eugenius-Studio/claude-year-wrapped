@@ -17,6 +17,12 @@ You need Python 3.9 or newer with Pillow (`python3 -m pip install pillow`), and 
 
 More in [INSTALL.txt](INSTALL.txt): what the numbers cover, how to use it if you only chat with Claude in the app, themes, and cards over your own video.
 
+## Support this
+
+I left my job this year and I don't have an income right now. If Year Wrapped made you smile or gave you something to post, I'd appreciate a coffee. Any amount helps.
+
+<a href="https://www.buymeacoffee.com/aida.isay"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="48"></a>
+
 ## Fonts
 
-Playfair Display and Montserrat, under the SIL Open Font License. The license texts are in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.
+Montserrat (the default look) and Playfair Display (the two serif themes), under the SIL Open Font License. The license texts are in `plugins/year-wrapped/skills/wrapped/assets/fonts/`.

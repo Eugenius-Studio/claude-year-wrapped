@@ -38,8 +38,11 @@ class Theme:
         with open(path) as f:
             self.raw = json.load(f)
         self.surfaces = [
-            {k: hex_rgb(v) for k, v in s.items()} for s in self.raw["surfaces"]
+            {k: ([hex_rgb(c) for c in v] if isinstance(v, list) else hex_rgb(v))
+             for k, v in s.items()} for s in self.raw["surfaces"]
         ]
+        self.graphics = self.raw.get("graphics", "none")
+        self.rotation = self.raw.get("rotation")
         self.safe = self.raw.get(
             "safe", {"top": 250, "bottom": 460, "left": 60, "right": 150})
         self.italic_on = self.raw.get("italic_on", "edges")

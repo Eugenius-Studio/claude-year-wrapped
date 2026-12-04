@@ -92,7 +92,8 @@ def build(ctx, slide, w):
 def surface_for(theme, slide, index):
     i = slide.get("surface")
     if i is None:
-        i = DEFAULT_SURFACES[index % len(DEFAULT_SURFACES)]
+        order = theme.rotation or DEFAULT_SURFACES
+        i = order[index % len(order)]
     return theme.surfaces[i % len(theme.surfaces)]
 
 

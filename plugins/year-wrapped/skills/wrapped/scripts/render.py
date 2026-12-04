@@ -18,7 +18,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draw import Theme  # noqa: E402
-from slides import ANIM_END, SlideRenderer  # noqa: E402
+from graphics import bands_for  # noqa: E402
+from slides import ANIM_END, SlideRenderer, surface_for  # noqa: E402
 
 CAROUSEL = (1080, 1350)
 STORY = (1080, 1920)
@@ -27,16 +28,26 @@ STORY = (1080, 1920)
 def load(args):
     with open(args.deck) as f:
         deck = json.load(f)
-    theme = Theme(args.theme or deck.get("theme") or "ember")
+    theme = Theme(args.theme or deck.get("theme") or "bold")
     os.makedirs(args.out, exist_ok=True)
     return deck, theme
 
 
+def make_bands(deck, theme, index, rects):
+    if theme.graphics != "bands":
+        return []
+    return bands_for(index, rects, surface_for(theme, deck["slides"][index], index))
+
+
 def carousel(args):
     deck, theme = load(args)
-    box = (84, 96, CAROUSEL[0] - 84, CAROUSEL[1] - 84)
+    w, h = CAROUSEL
+    band_h = 210 if theme.graphics == "bands" else 0
+    box = (84, 96, w - 84, h - 84 - band_h + (24 if band_h else 0))
     for i in range(len(deck["slides"])):
         img = SlideRenderer(deck, i, theme, CAROUSEL, box).frame(None)
+        for band in make_bands(deck, theme, i, [((0, h - band_h, w, h), 1, "bottom")]):
+            band.paste(img, None)
         path = os.path.join(args.out, "slide-%02d.png" % (i + 1))
         img.convert("RGB").save(path)
         print(path)
@@ -110,12 +121,24 @@ def stories(args):
         out_path = os.path.join(args.out, "story-%02d.mp4" % (i + 1))
         offset = (i * args.seconds) % clip_len if clip_len > args.seconds else 0.0
         proc = subprocess.Popen(ffmpeg_cmd(args, out_path, offset), stdin=subprocess.PIPE)
-        held = None
+        # The bands live outside the safe area, where the app's own buttons sit.
+        s = theme.safe
+        bands = [] if card else make_bands(deck, theme, i, [
+            ((0, 0, STORY[0], s["top"] - 60), -1, "top"),
+            ((0, STORY[1] - s["bottom"] + 60, STORY[0], STORY[1]), 1, "bottom")])
+        held = held_bytes = None
         for n in range(frames):
             t = n / float(args.fps)
             if t <= ANIM_END or held is None:
-                held = r.frame(t).tobytes()
-            proc.stdin.write(held)
+                held = r.frame(t)
+                held_bytes = None if bands else held.tobytes()
+            if bands:
+                img = held.copy()
+                for band in bands:
+                    band.paste(img, t)
+                proc.stdin.write(img.tobytes())
+            else:
+                proc.stdin.write(held_bytes)
         proc.stdin.close()
         if proc.wait() != 0:
             raise SystemExit("ffmpeg failed on slide %d" % (i + 1))

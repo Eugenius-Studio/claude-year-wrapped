@@ -53,7 +53,7 @@ The sources reach back different distances, so "tool calls this year" may really
 
 Ask these together, in plain words, once. Skip any the conversation already answered.
 
-- **Handle and look.** Their handle for the footer, and which theme: `ember` (default) or one in `themes/`. If they have brand colors and fonts, copy `themes/ember.json` to a new file and change the values; see `references/deck-format.md`.
+- **Handle and look.** Their handle for the footer, and which theme. `bold` is the default: loud color blocks, heavy sans type and moving pattern bands, the look people expect from a year-end recap. `ember` (warm dark, serif) and `cupsofcode` (forest and copper, serif) are quieter. If they have brand colors and fonts, copy a theme in `themes/` to a new file and change the values; see `references/deck-format.md`.
 - **What they built.** Show the project list from `stats.json` (`claude_code.projects`, with prompts and commits) and ask which ones can be named, what each should be called in public, and what to leave out. Folder names are often code names, client names or employer repos. Do not put a project on a slide that they have not approved.
 - **Anything off limits.** Money, health, family, job search, clients, employer. Phrases and chat titles in `stats.json` can touch all of these.
 - **Footage.** Whether they want plain animated cards (no recording needed) or cards over a clip of their own.
@@ -119,7 +119,7 @@ python3 scripts/render.py stories  --deck <folder>/wrapped.json --out <folder>/s
 - `stories` writes `story-01.mp4` and onward, 1080x1920, 6 seconds each, with numbers counting up and bars growing, plus `wrapped-full.mp4` with all of them in a row (usable as a Reel). Change the length with `--seconds`.
 - Both take `--theme <name or path>`; without it the deck's `theme` is used.
 
-Story content stays inside the area Instagram's own buttons do not cover (the theme's `safe` values: 250 px top, 460 bottom, 60 left, 150 right). The empty band at the bottom of a story frame is intended.
+Story content stays inside the area Instagram's own buttons do not cover (the theme's `safe` values: 250 px top, 460 bottom, 60 left, 150 right). In the `bold` theme the pattern bands fill the space outside it and scroll slowly; in the quiet themes that space is left empty on purpose.
 
 ### Footage
 
