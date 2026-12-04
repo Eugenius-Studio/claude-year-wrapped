@@ -1,0 +1,17 @@
+{
+  "name": "year-wrapped",
+  "version": "1.0.0",
+  "description": "Claude Wrapped: your year with Claude as an Instagram carousel and vertical story videos. Reads only the Claude data on your machine and sends nothing anywhere.",
+  "author": {
+    "name": "Eugenius Studio"
+  },
+  "keywords": [
+    "wrapped",
+    "year-in-review",
+    "instagram",
+    "carousel",
+    "stories",
+    "local-first"
+  ],
+  "repository": "https://github.com/Eugenius-Studio/claude-year-wrapped"
+}

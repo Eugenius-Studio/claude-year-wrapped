@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Render a Claude Wrapped deck.
+
+  render.py carousel --deck wrapped.json --out DIR [--theme ember]
+  render.py stories  --deck wrapped.json --out DIR [--theme ember]
+                     [--footage clip.mp4] [--seconds 6] [--fps 30]
+
+carousel: 1080x1350 PNGs, one per slide (Instagram 4:5 feed post).
+stories : 1080x1920 MP4s, one per slide, plus wrapped-full.mp4 with all of them.
+          With --footage the slides become cards laid over the clip.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from draw import Theme  # noqa: E402
+from slides import ANIM_END, SlideRenderer  # noqa: E402
+
+CAROUSEL = (1080, 1350)
+STORY = (1080, 1920)
+
+
+def load(args):
+    with open(args.deck) as f:
+        deck = json.load(f)
+    theme = Theme(args.theme or deck.get("theme") or "ember")
+    os.makedirs(args.out, exist_ok=True)
+    return deck, theme
+
+
+def carousel(args):
+    deck, theme = load(args)
+    box = (84, 96, CAROUSEL[0] - 84, CAROUSEL[1] - 84)
+    for i in range(len(deck["slides"])):
+        img = SlideRenderer(deck, i, theme, CAROUSEL, box).frame(None)
+        path = os.path.join(args.out, "slide-%02d.png" % (i + 1))
+        img.convert("RGB").save(path)
+        print(path)
+
+
+def story_box(theme, card):
+    s = theme.safe
+    x0, y0 = s["left"], s["top"]
+    x1, y1 = STORY[0] - s["right"], STORY[1] - s["bottom"]
+    if card:  # lower part of the safe area, so the face above stays clear
+        y0 = y1 - 860
+    return (x0, y0, x1, y1)
+
+
+def is_hdr(path):
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+             "stream=color_transfer", "-of", "csv=p=0", path],
+            capture_output=True, text=True).stdout.strip()
+    except Exception:
+        return False
+    return out in ("arib-std-b67", "smpte2084")
+
+
+def footage_seconds(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+def ffmpeg_cmd(args, out_path, offset):
+    w, h = STORY
+    raw = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", "%dx%d" % (w, h),
+           "-r", str(args.fps), "-i", "-"]
+    silent = ["-f", "lavfi", "-t", str(args.seconds), "-i",
+              "anullsrc=channel_layout=stereo:sample_rate=44100"]
+    enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+           "-r", str(args.fps), "-c:a", "aac", "-b:a", "128k", "-t", str(args.seconds),
+           "-movflags", "+faststart", out_path]
+    if args.footage:
+        fc = ("[0:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d[bg];"
+              "[bg][1:v]overlay=0:0:format=auto[v]" % (w, h, w, h, args.fps))
+        return (["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1",
+                 "-ss", "%.2f" % offset, "-i", args.footage] + raw + silent +
+                ["-filter_complex", fc, "-map", "[v]", "-map", "2:a"] + enc)
+    return (["ffmpeg", "-y", "-loglevel", "error"] + raw + silent +
+            ["-map", "0:v", "-map", "1:a"] + enc)
+
+
+def stories(args):
+    if not shutil.which("ffmpeg"):
+        raise SystemExit("ffmpeg is not installed. Install it (brew install ffmpeg) and rerun.")
+    deck, theme = load(args)
+    card = bool(args.footage)
+    clip_len = 0.0
+    if card:
+        if is_hdr(args.footage):
+            print("WARNING: the footage is HDR (iPhone HLG/PQ). Convert it to SDR first or "
+                  "faces will look washed out. See SKILL.md, 'Footage'.", file=sys.stderr)
+        clip_len = footage_seconds(args.footage)
+    box = story_box(theme, card)
+    frames = int(args.seconds * args.fps)
+    paths = []
+    for i in range(len(deck["slides"])):
+        r = SlideRenderer(deck, i, theme, STORY, box, card=card)
+        out_path = os.path.join(args.out, "story-%02d.mp4" % (i + 1))
+        offset = (i * args.seconds) % clip_len if clip_len > args.seconds else 0.0
+        proc = subprocess.Popen(ffmpeg_cmd(args, out_path, offset), stdin=subprocess.PIPE)
+        held = None
+        for n in range(frames):
+            t = n / float(args.fps)
+            if t <= ANIM_END or held is None:
+                held = r.frame(t).tobytes()
+            proc.stdin.write(held)
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise SystemExit("ffmpeg failed on slide %d" % (i + 1))
+        paths.append(out_path)
+        print(out_path)
+    listing = os.path.join(args.out, "concat.txt")
+    with open(listing, "w") as f:
+        for p in paths:
+            f.write("file '%s'\n" % os.path.abspath(p).replace("'", "'\\''"))
+    full = os.path.join(args.out, "wrapped-full.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                    "-i", listing, "-c", "copy", "-movflags", "+faststart", full], check=True)
+    os.remove(listing)
+    print(full)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("carousel", "stories"):
+        p = sub.add_parser(name)
+        p.add_argument("--deck", required=True)
+        p.add_argument("--out", required=True)
+        p.add_argument("--theme")
+        if name == "stories":
+            p.add_argument("--footage")
+            p.add_argument("--seconds", type=float, default=6.0)
+            p.add_argument("--fps", type=int, default=30)
+    args = ap.parse_args()
+    (carousel if args.cmd == "carousel" else stories)(args)
+
+
+if __name__ == "__main__":
+    main()

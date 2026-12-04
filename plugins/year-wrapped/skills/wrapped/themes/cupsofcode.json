@@ -1,0 +1,68 @@
+{
+  "name": "cupsofcode",
+  "_about": "Forest, off-white, copper, sage. Playfair italic only on the first, middle and last slide. Helvetica Neue on a Mac, Montserrat elsewhere.",
+  "surfaces": [
+    {
+      "bg": "#284924",
+      "panel": "#1C3419",
+      "text": "#F5F5F5",
+      "accent": "#CC7832",
+      "muted": "#A9B3AA"
+    },
+    {
+      "bg": "#F5F5F5",
+      "panel": "#E6E9E6",
+      "text": "#284924",
+      "accent": "#B2713B",
+      "muted": "#565C5E"
+    },
+    {
+      "bg": "#1C3419",
+      "panel": "#284924",
+      "text": "#F5F5F5",
+      "accent": "#CC7832",
+      "muted": "#A9B3AA"
+    }
+  ],
+  "fonts": {
+    "display": [
+      {
+        "file": "assets/fonts/PlayfairDisplay-Variable.ttf",
+        "weight": 800
+      }
+    ],
+    "display_italic": [
+      {
+        "file": "assets/fonts/PlayfairDisplay-Italic-Variable.ttf",
+        "weight": 800
+      }
+    ],
+    "body": [
+      {
+        "file": "/System/Library/Fonts/HelveticaNeue.ttc",
+        "index": 0
+      },
+      {
+        "file": "assets/fonts/Montserrat-VariableFont_wght.ttf",
+        "weight": 500
+      }
+    ],
+    "body_bold": [
+      {
+        "file": "/System/Library/Fonts/HelveticaNeue.ttc",
+        "index": 1
+      },
+      {
+        "file": "assets/fonts/Montserrat-VariableFont_wght.ttf",
+        "weight": 700
+      }
+    ]
+  },
+  "italic_on": "edges",
+  "safe": {
+    "top": 250,
+    "bottom": 460,
+    "left": 60,
+    "right": 150
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "year-wrapped",
+  "owner": {
+    "name": "Eugenius Studio"
+  },
+  "metadata": {
+    "description": "Claude Wrapped: your year with Claude as an Instagram carousel and vertical story videos. Reads only the Claude data on your machine and sends nothing anywhere."
+  },
+  "plugins": [
+    {
+      "name": "year-wrapped",
+      "source": "./plugins/year-wrapped",
+      "description": "Claude Wrapped: your year with Claude as an Instagram carousel and vertical story videos. Reads only the Claude data on your machine and sends nothing anywhere.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

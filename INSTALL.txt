@@ -1,0 +1,49 @@
+Claude Wrapped 1.0.0
+====================
+
+Your year with Claude as an Instagram carousel (1080x1350 slides) and vertical
+story videos (1080x1920). It reads the Claude data already on your machine and
+sends nothing anywhere.
+
+You need:
+  - Claude Code (terminal, or the Code tab in the Claude desktop app)
+  - Python 3.9 or newer, with Pillow:   python3 -m pip install pillow
+  - ffmpeg, for the videos only:        brew install ffmpeg   (Mac)
+
+1. Unzip this somewhere you will keep it, for example ~/year-wrapped.
+
+2. In Claude Code:
+
+     /plugin marketplace add ~/year-wrapped
+     /plugin install year-wrapped@year-wrapped
+
+   Restart Claude Code.
+
+3. Say:  make my Claude wrapped for 2026
+
+   Claude collects your numbers, asks a few questions (your handle, which
+   projects can be named, anything off limits), shows you the slide text, and
+   renders after you say yes. Allow Bash(python3:*) once so it stops asking.
+
+No plugins? Copy the folder plugins/year-wrapped/skills/wrapped into
+~/.claude/skills/ and restart Claude Code.
+
+Good to know
+------------
+
+- Every prompt you typed in Claude Code this year is usually on your machine.
+  Tools, models and tokens often reach back only a few weeks, because Claude
+  Code cleans up old session files. The slides say which dates a number covers.
+- You do not have to be an engineer. If you only chat with Claude in the app
+  or on your phone, request your data in claude.ai under Settings, Privacy,
+  Export data, and give Claude the zip that arrives by email. Your wrapped is
+  then about what you asked: topics, busiest month and hour, longest chat.
+  You still run it in the Code tab of the Claude desktop app (or Claude Code),
+  because it works on files on your computer.
+- If you use both, give Claude the export too and your chats are counted in.
+- Two looks ship with it: "ember" (warm dark, the default) and "cupsofcode"
+  (forest and copper). Ask Claude to make a theme from your own colors.
+- For cards over your own video, give Claude the clip.
+
+This copy is for you. Please do not share or resell it.
+Fonts: Playfair Display and Montserrat, SIL Open Font License (texts included).
