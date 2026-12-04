@@ -121,6 +121,15 @@ python3 scripts/render.py stories  --deck <folder>/wrapped.json --out <folder>/s
 
 Story content stays inside the area Instagram's own buttons do not cover (the theme's `safe` values: 250 px top, 460 bottom, 60 left, 150 right). In the `bold` theme the pattern bands fill the space outside it and scroll slowly; in the quiet themes that space is left empty on purpose.
 
+### Opening on a photo
+
+```bash
+python3 scripts/render.py stories --deck <folder>/wrapped.json --out <folder>/stories \
+  --intro <photo> --intro-text "My 2026|with Claude,|counted." --intro-focus 0.5,0.6
+```
+
+A face in the first second holds people better than a title card. `--intro` opens the stories on the person's own photo, full screen, with a short hook line on color blocks (lines split with `|`, three short lines at most), then wipes into the first slide. It becomes `story-00.mp4` and the start of `wrapped-full.mp4`. `--intro-focus` is where the face sits in the photo, as x,y from 0 to 1; look at the photo and set it, so the crop to 9:16 keeps the face. The photo is cropped and slowly pushed in, never recolored. Offer this when the person has a photo they like; write the hook in their words.
+
 ### Footage
 
 ```bash

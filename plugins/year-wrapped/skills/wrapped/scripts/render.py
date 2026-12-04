@@ -4,6 +4,8 @@
   render.py carousel --deck wrapped.json --out DIR [--theme ember]
   render.py stories  --deck wrapped.json --out DIR [--theme ember]
                      [--footage clip.mp4] [--seconds 6] [--fps 30]
+                     [--intro photo.jpg --intro-text "My 2026|with Claude"
+                      --intro-focus 0.5,0.5]
 
 carousel: 1080x1350 PNGs, one per slide (Instagram 4:5 feed post).
 stories : 1080x1920 MP4s, one per slide, plus wrapped-full.mp4 with all of them.
@@ -19,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draw import Theme  # noqa: E402
 from graphics import bands_for  # noqa: E402
+from intro import Intro  # noqa: E402
 from slides import ANIM_END, SlideRenderer, surface_for  # noqa: E402
 
 CAROUSEL = (1080, 1350)
@@ -102,6 +105,27 @@ def ffmpeg_cmd(args, out_path, offset):
             ["-map", "0:v", "-map", "1:a"] + enc)
 
 
+def render_intro(args, deck, theme):
+    """story-00.mp4: the person's photo with a hook line, before the first slide."""
+    lines = [l.strip() for l in (args.intro_text or "My %s|with Claude" % deck.get(
+        "year", "year")).split("|") if l.strip()]
+    fx, fy = [float(v) for v in args.intro_focus.split(",")]
+    next_bg = surface_for(theme, deck["slides"][0], 0)["bg"]
+    intro = Intro(args.intro, lines, theme, STORY, next_bg, args.intro_seconds, (fx, fy))
+    out_path = os.path.join(args.out, "story-00.mp4")
+    saved, args.seconds = args.seconds, args.intro_seconds
+    footage, args.footage = args.footage, None
+    proc = subprocess.Popen(ffmpeg_cmd(args, out_path, 0), stdin=subprocess.PIPE)
+    args.seconds, args.footage = saved, footage
+    for n in range(int(args.intro_seconds * args.fps)):
+        proc.stdin.write(intro.frame(n / float(args.fps)).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise SystemExit("ffmpeg failed on the intro")
+    print(out_path)
+    return out_path
+
+
 def stories(args):
     if not shutil.which("ffmpeg"):
         raise SystemExit("ffmpeg is not installed. Install it (brew install ffmpeg) and rerun.")
@@ -116,6 +140,8 @@ def stories(args):
     box = story_box(theme, card)
     frames = int(args.seconds * args.fps)
     paths = []
+    if args.intro:
+        paths.append(render_intro(args, deck, theme))
     for i in range(len(deck["slides"])):
         r = SlideRenderer(deck, i, theme, STORY, box, card=card)
         out_path = os.path.join(args.out, "story-%02d.mp4" % (i + 1))
@@ -168,6 +194,11 @@ def main():
             p.add_argument("--footage")
             p.add_argument("--seconds", type=float, default=6.0)
             p.add_argument("--fps", type=int, default=30)
+            p.add_argument("--intro", help="a photo to open on, full screen")
+            p.add_argument("--intro-text", help="hook lines, split with |")
+            p.add_argument("--intro-focus", default="0.5,0.5",
+                           help="x,y of the face in the photo, 0..1 each")
+            p.add_argument("--intro-seconds", type=float, default=2.6)
     args = ap.parse_args()
     (carousel if args.cmd == "carousel" else stories)(args)
 

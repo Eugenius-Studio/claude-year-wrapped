@@ -2,6 +2,22 @@
 
 Your year with Claude as an Instagram carousel (1080x1350 slides) and vertical story videos (1080x1920). It reads the Claude data already on your machine, plus a claude.ai export if you give it one, and sends nothing anywhere.
 
+## What you get
+
+Story videos, 1080x1920, with numbers that count up and pattern bands that move. You can open on your own photo. This is the start of mine ([full video, 81 seconds](docs/example/wrapped-stories.mp4)):
+
+<img src="docs/example/wrapped-stories.gif" width="300" alt="The first 20 seconds of the story video: a photo intro, then animated stat slides">
+
+A carousel for the feed, 1080x1350, from the same slides:
+
+<img src="docs/example/slide-01.jpg" width="190" alt="Slide 1"> <img src="docs/example/slide-02.jpg" width="190" alt="Slide 2"> <img src="docs/example/slide-03.jpg" width="190" alt="Slide 3"> <img src="docs/example/slide-04.jpg" width="190" alt="Slide 4">
+
+<img src="docs/example/slide-05.jpg" width="190" alt="Slide 5"> <img src="docs/example/slide-06.jpg" width="190" alt="Slide 6"> <img src="docs/example/slide-07.jpg" width="190" alt="Slide 7"> <img src="docs/example/slide-08.jpg" width="190" alt="Slide 8">
+
+<img src="docs/example/slide-09.jpg" width="190" alt="Slide 9"> <img src="docs/example/slide-10.jpg" width="190" alt="Slide 10"> <img src="docs/example/slide-11.jpg" width="190" alt="Slide 11"> <img src="docs/example/slide-12.jpg" width="190" alt="Slide 12"> <img src="docs/example/slide-13.jpg" width="190" alt="Slide 13">
+
+These are my real 2026 numbers. Yours come from your own machine.
+
 ## Install
 
 In Claude Code (the terminal, or the Code tab of the Claude desktop app):
